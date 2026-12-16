@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && (get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isAdmin == true
+          || get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin');
+    }
+    function isApproved(uid) {
+      return exists(/databases/$(database)/documents/members/$(uid))
+        && get(/databases/$(database)/documents/members/$(uid)).data.status == 'approved';
+    }
+    function approvedReader() { return signedIn() && (isApproved(request.auth.uid) || isAdmin()); }
+    function editableMemberFields() {
+      return ['name','fullName','nickname','batch','graduationYear','studentId','studentID',
+        'profileImage','profilePictureUrl','profession','occupation','designation','organization','company',
+        'location','website','otherPublicInfo','presentAddress','permanentAddress','bloodGroup','bio','socialLinks',
+        'contactVisibility','publicEmail','publicPhone','updatedAt'];
+    }
+    function publicProfileFields() {
+      return ['uid','status','batch','graduationYear','fullName','name','nickname','studentId','studentID',
+        'profession','occupation','designation','organization','company','location','website','otherPublicInfo',
+        'presentAddress','permanentAddress','bloodGroup','bio','profileImage','profilePictureUrl','socialLinks',
+        'contactVisibility','publicEmail','publicPhone','updatedAt'];
+    }
+    function validProfileImage(data) {
+      return (!('profileImage' in data) || data.profileImage == ''
+          || (data.profileImage is string && data.profileImage.matches('https://raw[.]githubusercontent[.]com/.*')))
+        && (!('profilePictureUrl' in data) || data.profilePictureUrl == ''
+          || (data.profilePictureUrl is string && data.profilePictureUrl.matches('https://raw[.]githubusercontent[.]com/.*')));
+    }
+
+    match /members/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == uid && request.resource.data.status == 'pending';
+      allow get: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(editableMemberFields())
+        && validProfileImage(request.resource.data));
+      allow delete: if isAdmin();
+    }
+
+    // Approved profiles are visible only to authenticated approved members and admins.
+    // The query must constrain status == 'approved' so Firestore can prove this rule.
+    match /publicProfiles/{uid} {
+      allow get, list: if approvedReader() && resource.data.status == 'approved';
+      allow create: if isAdmin() || (signedIn() && request.auth.uid == uid && isApproved(uid)
+        && request.resource.data.uid == uid && request.resource.data.status == 'approved'
+        && request.resource.data.keys().hasOnly(publicProfileFields())
+        && validProfileImage(request.resource.data)
+        && (('contactVisibility' in request.resource.data && request.resource.data.contactVisibility == true)
+          || (!('publicEmail' in request.resource.data) && !('publicPhone' in request.resource.data))));
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && isApproved(uid)
+        && request.resource.data.uid == uid && request.resource.data.status == 'approved'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(publicProfileFields())
+        && validProfileImage(request.resource.data)
+        && (('contactVisibility' in request.resource.data && request.resource.data.contactVisibility == true)
+          || (!('publicEmail' in request.resource.data) && !('publicPhone' in request.resource.data))));
+      allow delete: if isAdmin();
+    }
+
+    match /memberPrivate/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if signedIn() && (request.auth.uid == uid || isAdmin())
+        && request.resource.data.keys().hasOnly(['publicEmail','publicPhone','privateEmail','privatePhone','updatedAt']);
+      allow delete: if isAdmin();
+    }
+    match /admins/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow list, create, update, delete: if isAdmin();
+    }
+    match /events/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /notices/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

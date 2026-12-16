@@ -1,0 +1,117 @@
+.dashboard-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:26px;align-items:start}.dashboard-sidebar{background:#fff;border:1px solid #e5dfd3;border-radius:12px;overflow:hidden;position:sticky;top:18px}.dashboard-welcome{padding:23px 20px;background:#f8f5ee;border-bottom:1px solid #e8e1d5}.dashboard-welcome h3{margin:10px 0;font:700 21px 'Playfair Display';color:#18243a;overflow-wrap:anywhere}.dashboard-nav{display:flex;flex-direction:column;padding:10px}.dashboard-nav a,.dashboard-nav button{padding:12px 13px;border:0;border-radius:7px;background:transparent;text-align:left;color:#536078;text-decoration:none;font:700 12px 'DM Sans',sans-serif;cursor:pointer}.dashboard-nav a:hover,.dashboard-nav a.active,.dashboard-nav button:hover{background:#f3eee4;color:#8a682f}.dashboard-main{min-width:0}.dashboard-message{padding:13px 16px;background:#f8f5ee;border-left:3px solid #d8b56d;color:#596273;font-size:12px;line-height:1.7}.dashboard-section{padding:27px;margin:0 0 20px;background:#fff;border:1px solid #e5dfd3;border-radius:12px;scroll-margin-top:20px}.dashboard-section h2{font-size:30px;margin:8px 0 18px;color:#18243a}.dashboard-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.my-profile-card{display:flex;align-items:center;gap:16px;padding:17px;background:#f8f6f1;border-radius:9px}.mini-avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;display:grid;place-items:center;background:#d8b56d;color:#17243d;font:700 22px 'Playfair Display';overflow:hidden}.mini-avatar img{width:100%;height:100%;object-fit:cover}.my-profile-card h3{margin:0 0 4px;color:#18243a;font:700 19px 'Playfair Display'}.my-profile-card p,.my-profile-card small{margin:0;color:#697386;font-size:11px;overflow-wrap:anywhere}.completion-card{margin-top:18px;padding:16px;background:#fbfaf7;border:1px solid #eee9df;border-radius:9px}.completion-top{display:flex;justify-content:space-between;color:#344158;font-size:12px}.completion-top strong{color:#98743a}.completion-track{height:8px;margin-top:12px;border-radius:20px;background:#e9e4da;overflow:hidden}.completion-track span{display:block;width:0;height:100%;background:#d8b56d;transition:width .25s}.account-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.account-info p{margin:0;padding:13px;background:#f8f6f1;border-radius:7px;min-width:0}.account-info small,.account-info b{display:block}.account-info small{font-size:9px;color:#8b744c;text-transform:uppercase;letter-spacing:.8px}.account-info b{margin-top:5px;color:#344158;font-size:11px;overflow-wrap:anywhere}.dashboard-section .form-actions .btn{width:auto}.dashboard-section .form-message{margin-top:12px}.dashboard-section .muted{font-size:12px}@media(max-width:850px){.dashboard-layout{grid-template-columns:1fr}.dashboard-sidebar{position:static}.dashboard-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-welcome{padding:17px 20px}}@media(max-width:520px){.dashboard-section{padding:20px 16px}.dashboard-section-head{align-items:flex-start;flex-direction:column}.account-info{grid-template-columns:1fr}.dashboard-nav{grid-template-columns:1fr 1fr}.my-profile-card{align-items:flex-start}.dashboard-section h2{font-size:26px}}
+
+/* Dashboard profile editor: consistent responsive form layout */
+.dashboard-section { min-width: 0; }
+.dashboard-section form { min-width: 0; }
+.dashboard-section .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  align-items: start;
+  margin-top: 22px;
+}
+.dashboard-section .form-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #43506a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.dashboard-section .form-grid input:not([type="checkbox"]):not([type="file"]),
+.dashboard-section .form-grid select,
+.dashboard-section .form-grid textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #d9d5cb;
+  border-radius: 7px;
+  background: #fff;
+  color: #18243a;
+  font: 500 13px/1.5 'DM Sans', sans-serif;
+}
+.dashboard-section .form-grid textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+.dashboard-section .form-grid input:focus,
+.dashboard-section .form-grid select:focus,
+.dashboard-section .form-grid textarea:focus {
+  outline: 2px solid #d8b56d;
+  outline-offset: 2px;
+  border-color: #b38c48;
+}
+.dashboard-section .form-grid .wide { grid-column: 1 / -1; }
+.dashboard-section .form-grid .check-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border: 1px solid #eee9df;
+  border-radius: 8px;
+  background: #fbfaf7;
+  font-weight: 600;
+}
+.dashboard-section .form-grid .check-row input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin: 1px 0 0;
+  accent-color: #9a793e;
+}
+.dashboard-section .form-grid small {
+  color: #788294;
+  font-size: 11px;
+  font-weight: 500;
+}
+.dashboard-section .profile-preview {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin-top: 8px;
+  border: 3px solid #f0eadf;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.dashboard-section .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.dashboard-section .form-actions .btn {
+  min-width: 142px;
+  width: auto;
+  min-height: 44px;
+}
+.dashboard-section .form-message {
+  min-height: 20px;
+  color: #526078;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.dashboard-layout,
+.dashboard-main,
+.dashboard-section { min-width: 0; }
+@media (max-width: 700px) {
+  .dashboard-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .dashboard-sidebar { position: static; }
+  .dashboard-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-section { padding: 22px 18px; }
+  .dashboard-section .form-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .dashboard-section .form-grid .wide,
+  .dashboard-section .form-grid .check-row { grid-column: 1; }
+  .dashboard-section .form-actions { display: grid; grid-template-columns: 1fr; }
+  .dashboard-section .form-actions .btn { width: 100%; }
+}
+@media (max-width: 360px) {
+  .dashboard-nav { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-section { padding: 19px 14px; }
+}

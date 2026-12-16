@@ -1,0 +1,38 @@
+/* Home page-specific styling. Shared layout lives in style.css. */
+.hero{isolation:isolate}.hero-content{max-width:690px}
+
+/* Home page memories carousel — HHS navy and gold identity. */
+.memories-section{padding:82px 0 88px;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 8% 15%,rgba(216,181,109,.10),transparent 34%),linear-gradient(125deg,#0b172d 0%,#142642 58%,#0b172d 100%)}
+.memories-wrap{max-width:1120px}
+.memories-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.memories-heading h2{margin:14px 0 7px;color:#fff;font-size:clamp(34px,5vw,54px);letter-spacing:-.8px}
+.memories-heading p{margin:0;color:#d8c49b;font:italic 500 clamp(14px,2vw,18px) 'Playfair Display',serif}
+.memories-controls{display:flex;gap:10px;flex:0 0 auto}
+.memory-arrow{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(216,181,109,.58);border-radius:50%;color:#f4dfb3;background:rgba(255,255,255,.045);font-size:21px;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.memory-arrow:hover,.memory-arrow:focus-visible{color:#142440;background:#d8b56d;transform:translateY(-2px);outline:none}
+.memory-slider{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/8.2;min-height:270px;max-height:570px;border:1px solid rgba(216,181,109,.34);border-radius:13px;background:#091326;box-shadow:0 24px 60px rgba(0,0,0,.30)}
+.memory-slides,.memory-slide{position:absolute;inset:0}
+.memory-slide{margin:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s ease}
+.memory-slide.is-active{opacity:1;visibility:visible}
+.memory-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.015);transition:transform 6s ease}
+.memory-slide.is-active img{transform:scale(1.055)}
+.memory-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,27,.03) 35%,rgba(5,13,27,.78) 100%);pointer-events:none}
+.memory-slide.image-failed{background:linear-gradient(135deg,#1c304f,#091326)}
+.memory-slide.image-failed img{opacity:0}
+.memory-slide figcaption{position:absolute;z-index:1;left:clamp(20px,5vw,54px);right:24px;bottom:clamp(20px,4vw,42px);display:flex;flex-direction:column;gap:9px}
+.memory-slide figcaption span{color:#e4c98f;font-size:9px;font-weight:800;letter-spacing:2px}
+.memory-slide figcaption strong{color:#fff;font:700 clamp(21px,3.5vw,38px) 'Playfair Display',serif;text-shadow:0 2px 15px rgba(0,0,0,.35)}
+.memory-fallback{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;background:radial-gradient(ellipse at center,#263d62,#091326);text-align:center}
+.memory-fallback[hidden]{display:none}
+.memory-fallback span{color:#d8b56d;font-size:10px;letter-spacing:3px}
+.memory-fallback strong{font:700 clamp(24px,4vw,40px) 'Playfair Display',serif}
+.memory-fallback small{color:#bdc7d5;font-size:11px}
+.memory-slider-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:19px}
+.memory-dots{display:flex;align-items:center;gap:8px}
+.memory-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .25s ease,background .25s ease}
+.memory-dot.is-active{width:27px;background:#d8b56d}
+.memory-dot:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.memory-hint{color:#8f9caf;font-size:8px;font-weight:700;letter-spacing:1.5px;text-align:right}
+@media(max-width:700px){.memories-section{padding:60px 0 65px}.memories-heading{align-items:center;margin-bottom:21px}.memories-heading h2{margin-top:12px}.memories-controls{gap:7px}.memory-arrow{width:39px;height:39px;font-size:18px}.memory-slider{aspect-ratio:4/3;min-height:230px;max-height:420px;border-radius:10px}.memory-slide figcaption{left:18px;bottom:20px}.memory-slider-footer{padding-top:15px}.memory-hint{max-width:58%;line-height:1.6;font-size:7px}}
+@media(max-width:420px){.memories-heading{align-items:end}.memories-heading .eyebrow{font-size:7px;letter-spacing:1px}.memories-controls{gap:5px}.memory-arrow{width:35px;height:35px}.memory-slider{aspect-ratio:1/1;min-height:245px}.memory-slide figcaption strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.memory-slide,.memory-slide img,.memory-arrow,.memory-dot{transition:none!important}}

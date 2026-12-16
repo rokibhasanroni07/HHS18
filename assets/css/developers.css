@@ -1,0 +1,60 @@
+/* Meet Our Developers — HHS navy, gold and cream theme. */
+.developers-page{min-height:62vh;padding:clamp(38px,6vw,72px) 0 64px;background:var(--cream);color:var(--ink)}
+.developers-wrap{width:min(1080px,88%);margin:0 auto}
+.developers-heading{margin-bottom:30px}
+.developers-heading .eyebrow{margin:0 0 10px}
+.developers-heading h1{margin:0;color:var(--navy);font-size:clamp(32px,4.5vw,48px);line-height:1.15;letter-spacing:-.8px}
+.developers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.developer-card{min-width:0;overflow:hidden;background:#fff;border:1px solid #e5dfd3;border-radius:12px;box-shadow:0 8px 24px rgba(16,29,56,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.developer-card:hover{transform:translateY(-5px);border-color:rgba(216,181,109,.8);box-shadow:0 16px 32px rgba(16,29,56,.11)}
+.developer-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;background:#e9e4d9}
+.developer-info{padding:20px 20px 22px}
+.developer-info h2{margin:0;color:var(--navy);font:700 21px/1.25 'Playfair Display',serif}
+.developer-role{margin:7px 0 10px;color:#98743a;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.developer-description{margin:0;color:#687184;font-size:12px;line-height:1.75}
+.developer-socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.developer-socials a{color:#8d6c35;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.developer-socials a:focus-visible,.developers-back:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.developers-back{display:inline-flex;margin-top:30px;color:#8d6c35;font-size:12px;font-weight:800}
+.developers-back:hover{color:var(--navy)}
+@media(max-width:900px){.developers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){.developers-page{padding:36px 0 48px}.developers-wrap{width:min(100% - 32px,480px)}.developers-heading{margin-bottom:22px}.developers-grid{grid-template-columns:minmax(0,1fr);gap:16px}.developer-photo{aspect-ratio:16/10}.developer-info{padding:18px}}
+@media(prefers-reduced-motion:reduce){.developer-card{transition:none}.developer-card:hover{transform:none}}
+
+/* Team hierarchy: team lead first, remaining members underneath. */
+.team-lead-section { margin-bottom: 34px; }
+.team-lead-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
+  align-items: center;
+}
+.team-lead-card .developer-photo {
+  height: 100%;
+  min-height: 240px;
+  aspect-ratio: 1 / 1;
+}
+.team-lead-card .developer-info { padding: clamp(20px, 4vw, 38px); }
+.team-badge {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f5eddd;
+  color: #8d6c35;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.team-members-title {
+  margin: 0 0 18px;
+  color: var(--navy);
+  font: 700 clamp(22px, 3vw, 28px)/1.2 'Playfair Display', serif;
+}
+@media (max-width: 600px) {
+  .team-lead-section { margin-bottom: 28px; }
+  .team-lead-card { grid-template-columns: minmax(0, 1fr); }
+  .team-lead-card .developer-photo { min-height: 0; aspect-ratio: 16 / 10; }
+  .team-lead-card .developer-info { padding: 18px; }
+}

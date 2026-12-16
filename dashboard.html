@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#101d38" name="theme-color"/>
+<meta content="HHS Batch 18 — Hazrabari High School SSC 2018 alumni community. The Legacy Never Ends." name="description"/>
+<title>
+   Member Dashboard | HHS Batch 18
+  </title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/dashboard.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="announcement">
+<span>
+    HAZRABARI HIGH SCHOOL
+   </span>
+<i>
+</i>
+<span>
+    SSC BATCH 2018
+   </span>
+</div>
+<header class="site-header">
+
+
+
+
+<a class="brand" href="index.html">
+<img alt="Hazrabari High School Batch 18 logo" class="brand-logo" decoding="async" height="64" loading="eager" src="img/hhs18-logo.svg" width="64"/>
+<span>
+<b>
+      HHS BATCH 18
+     </b>
+<small>
+      THE LEGACY NEVER ENDS
+     </small>
+</span>
+</a><nav id="mainNav">
+<a class="" href="index.html">
+     Home
+    </a>
+<a class="" href="about.html">
+     About
+    </a>
+<a class="" href="members.html">
+     Members
+    </a>
+<a class="" href="events.html">
+     Events
+    </a>
+<a class="" href="notices.html">
+     Notices
+    </a><a href="developers.html">Meet Our Developers</a>
+</nav><div class="header-actions">
+<a aria-label="Profile" class="btn btn-outline" href="login.html" id="loginBtn" title="Your profile">
+     Member Login
+    </a>
+<a aria-label="Logout or join HHS18" class="btn btn-gold" href="register.html" id="joinBtn">
+     Join Batch
+    </a>
+</div><button aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" id="menuToggle" type="button">
+    ☰
+   </button></header>
+<main>
+<section class="page-hero">
+<div class="eyebrow">
+<span>
+</span>
+     HHS BATCH 18 COMMUNITY
+    </div>
+<h1>
+     Member
+     <em>
+      dashboard.
+     </em>
+</h1>
+<p>
+     Manage your HHS Batch 18 profile.
+    </p>
+</section>
+<section class="page-content"><div class="section-wrap dashboard-layout">
+<aside class="dashboard-sidebar"><div class="dashboard-welcome"><span class="eyebrow dark">MEMBER SPACE</span><h3 id="profileName">Loading…</h3><span class="status-pill" id="memberStatus">Checking status</span></div><nav class="dashboard-nav"><a class="active" href="#my-profile">My Profile</a><a href="#edit-profile">Edit Profile</a><a href="#my-account">My Account</a><a href="#account-settings">Account Settings</a><button id="logoutBtn" type="button">Logout ↗</button></nav></aside>
+<div class="dashboard-main"><p class="dashboard-message" id="dashboardMessage">Please wait…</p>
+<section class="dashboard-section" id="my-profile"><div class="dashboard-section-head"><div><span class="eyebrow dark">YOUR DETAILS</span><h2>My Profile</h2></div><a class="helper-link" href="profile.html" id="publicProfileLink">View public profile ↗</a></div><div class="my-profile-card" id="myProfileCard"></div><div class="completion-card"><div class="completion-top"><b>Profile completion</b><strong id="completionPercent">0%</strong></div><div class="completion-track"><span id="completionBar"></span></div><p class="muted" id="completionHint">Complete your profile to help classmates reconnect.</p></div></section>
+<section class="dashboard-section" id="edit-profile"><span class="eyebrow dark">KEEP IT UPDATED</span><h2>Edit Profile</h2><form class="profile-edit-form" id="profileForm"><div class="form-grid"><label>Full name<input maxlength="70" name="fullName" required=""/></label><label>Nickname<input maxlength="40" name="nickname"/></label><label>Profession / Occupation<input maxlength="100" name="profession"/></label><label>Designation<input maxlength="100" name="designation"/></label><label>Organization<input maxlength="120" name="organization"/></label><label>Location<input maxlength="180" name="location"/></label><label>Website<input name="website" placeholder="https://…" type="url"/></label><label>Student ID<input maxlength="50" name="studentId"/></label><label>Batch / Graduation Year<input maxlength="40" name="batch" value="SSC 2018"/></label><label>Blood group<select name="bloodGroup"><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label><label>Present address<input maxlength="180" name="presentAddress"/></label><label>Permanent address<input maxlength="180" name="permanentAddress"/></label><label>Facebook URL<input name="facebook" placeholder="https://facebook.com/..." type="url"/></label><label>Instagram URL<input name="instagram" placeholder="https://instagram.com/..." type="url"/></label><label>LinkedIn URL<input name="linkedin" placeholder="https://linkedin.com/in/..." type="url"/></label><label class="wide">Profile Picture URL<input inputmode="url" name="profileImage" placeholder="https://raw.githubusercontent.com/USERNAME/REPOSITORY/main/images/profile.jpg" type="url"/><small>Paste a direct GitHub raw image URL from raw.githubusercontent.com. File uploads and Firebase Storage are not used.</small><img alt="Profile picture preview" class="profile-preview hidden" id="profilePreview"/></label><label class="wide">Other public information<input maxlength="300" name="otherPublicInfo"/></label><label class="wide">About me<textarea maxlength="500" name="bio" placeholder="Write a short introduction…" rows="4"></textarea></label><label>Public email<input name="publicEmail" type="email"/></label><label>Public phone<input maxlength="25" name="publicPhone" type="tel"/></label><label class="check-row"><input name="contactVisibility" type="checkbox"/> Make contact information visible to approved members</label></div><div class="form-actions"><button class="btn btn-gold" id="saveProfileBtn" type="submit">Save changes</button><button class="btn btn-outline" id="cancelEditBtn" type="button">Cancel</button></div><p class="form-message" id="profileFormMessage" role="status"></p></form></section>
+<section class="dashboard-section" id="my-account"><span class="eyebrow dark">ACCOUNT</span><h2>My Account</h2><div class="account-info"><p><small>Login email</small><b id="accountEmail">—</b></p><p><small>Member ID</small><b id="accountUid">—</b></p><p><small>Membership status</small><b id="accountStatus">—</b></p></div></section>
+<section class="dashboard-section" id="account-settings"><span class="eyebrow dark">PREFERENCES</span><h2>Account Settings</h2><p class="muted">Your login email and password are managed securely by Firebase Authentication. Use the password reset option on the login page if needed.</p><a class="helper-link" href="login.html">Password reset ↗</a></section>
+</div></div></section>
+</main>
+<footer>
+<div class="section-wrap footer-inner">
+<a class="brand" href="index.html">
+<img alt="Hazrabari High School Batch 18 logo" class="brand-logo" decoding="async" height="64" loading="eager" src="img/hhs18-logo.svg" width="64"/>
+<span>
+<b>
+       HHS BATCH 18
+      </b>
+<small>
+       THE LEGACY NEVER ENDS
+      </small>
+</span>
+</a>
+<p>
+     Hazrabari High School · SSC 2018
+    </p>
+<span>
+     ©
+     <span id="year">
+</span>
+     HHS Batch 18 Community
+    </span>
+</div>
+</footer>
+<div class="toast" id="toast" role="status">
+</div>
+<script src="assets/js/common.js" type="module">
+</script>
+<script src="assets/js/dashboard.js" type="module">
+</script>
+</body>
+</html>

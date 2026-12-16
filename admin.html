@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#101d38" name="theme-color"/>
+<meta content="HHS Batch 18 — Hazrabari High School SSC 2018 alumni community. The Legacy Never Ends." name="description"/>
+<title>
+   Admin Dashboard | HHS Batch 18
+  </title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/dashboard.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="announcement">
+<span>
+    HAZRABARI HIGH SCHOOL
+   </span>
+<i>
+</i>
+<span>
+    SSC BATCH 2018
+   </span>
+</div>
+<header class="site-header">
+
+
+
+
+<a class="brand" href="index.html">
+<img alt="Hazrabari High School Batch 18 logo" class="brand-logo" decoding="async" height="64" loading="eager" src="img/hhs18-logo.svg" width="64"/>
+<span>
+<b>
+      HHS BATCH 18
+     </b>
+<small>
+      THE LEGACY NEVER ENDS
+     </small>
+</span>
+</a><nav id="mainNav">
+<a class="" href="index.html">
+     Home
+    </a>
+<a class="" href="about.html">
+     About
+    </a>
+<a class="" href="members.html">
+     Members
+    </a>
+<a class="" href="events.html">
+     Events
+    </a>
+<a class="" href="notices.html">
+     Notices
+    </a><a href="developers.html">Meet Our Developers</a>
+</nav><div class="header-actions">
+<a aria-label="Profile" class="btn btn-outline" href="login.html" id="loginBtn" title="Your profile">
+     Member Login
+    </a>
+<a aria-label="Logout or join HHS18" class="btn btn-gold" href="register.html" id="joinBtn">
+     Join Batch
+    </a>
+</div><button aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle" id="menuToggle">
+    ☰
+   </button></header>
+<main>
+<section class="page-hero">
+<div class="eyebrow">
+<span>
+</span>
+     HHS BATCH 18 COMMUNITY
+    </div>
+<h1>
+     Admin
+     <em>
+      dashboard.
+     </em>
+</h1>
+<p>
+     Approve member registrations and publish batch events or notices.
+    </p>
+</section>
+<section class="page-content">
+<div class="section-wrap">
+<p class="form-message" id="adminMessage">
+      Verifying administrator access…
+     </p>
+<div class="hidden" id="adminContent">
+<h2>
+       Pending member approvals
+      </h2>
+<div class="dashboard-grid" id="pendingMembers">
+</div>
+<div class="dashboard-grid" style="margin-top:35px">
+<form class="dashboard-card" id="eventForm">
+<h3>
+         Publish an event
+        </h3>
+<div class="form-group">
+<label class="form-label">
+          Event title
+         </label>
+<input name="title" required=""/>
+</div>
+<div class="form-group">
+<label class="form-label">
+          Date / schedule
+         </label>
+<input name="date" placeholder="e.g. 20 December 2026"/>
+</div>
+<div class="form-group">
+<label class="form-label">
+          Description
+         </label>
+<textarea name="description" required=""></textarea>
+</div>
+<button class="btn btn-gold" type="submit">
+         Publish event
+        </button>
+</form>
+<form class="dashboard-card" id="noticeForm">
+<h3>
+         Publish a notice
+        </h3>
+<div class="form-group">
+<label class="form-label">
+          Notice title
+         </label>
+<input name="title" required=""/>
+</div>
+<div class="form-group">
+<label class="form-label">
+          Notice details
+         </label>
+<textarea name="body" required=""></textarea>
+</div>
+<button class="btn btn-gold" type="submit">
+         Publish notice
+        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="section-wrap footer-inner">
+<a class="brand" href="index.html">
+<img alt="Hazrabari High School Batch 18 logo" class="brand-logo" decoding="async" height="64" loading="eager" src="img/hhs18-logo.svg" width="64"/>
+<span>
+<b>
+       HHS BATCH 18
+      </b>
+<small>
+       THE LEGACY NEVER ENDS
+      </small>
+</span>
+</a>
+<p>
+     Hazrabari High School · SSC 2018
+    </p>
+<span>
+     ©
+     <span id="year">
+</span>
+     HHS Batch 18 Community
+    </span>
+</div>
+</footer>
+<div class="toast" id="toast" role="status">
+</div>
+<script src="assets/js/common.js" type="module">
+</script>
+<script src="assets/js/admin.js" type="module">
+</script>
+</body>
+</html>
